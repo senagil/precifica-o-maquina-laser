@@ -1,268 +1,1827 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
-    <meta name="theme-color" content="#6C5CE7">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="icon-192.png">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Manu Math">
-<link rel="apple-touch-icon" href="icon-192.png">
-    <title> MATEMÁTICA DA MANU SENA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6C5CE7;
-            --success: #00B894;
-            --error: #D63031;
-            --warning: #FDCB6E;
-            --bg-gradient: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
-            --text: #2D3436;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LaserPrice Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>LaserPrice Pro — Precificador Two Trees TTS-55 Pro</title>
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  <!-- Ícone e Manifest injetados dinamicamente via JS para funcionar como PWA em arquivo único -->
+  <link id="dynamic-manifest" rel="manifest" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
 
-        body {
-            margin: 0;
-            font-family: 'Quicksand', sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
-        }
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE TEMA (CLARO / ESCURO) E RESET
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-soft: #ffedd5;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        /* BG ANIMADO */
-        .bg-elements { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
-        .floating-shape { position: absolute; background: rgba(255, 255, 255, 0.1); border-radius: 50%; animation: float 15s infinite linear; }
-        @keyframes float { from { transform: translateY(100vh) rotate(0deg); } to { transform: translateY(-10vh) rotate(360deg); } }
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --bg-input: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #f97316;
+      --primary-hover: #fb923c;
+      --primary-soft: rgba(249, 115, 22, 0.15);
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
 
-        #game-container {
-            width: 90%; max-width: 450px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 2rem;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-            text-align: center;
-            border: 4px solid white;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        h1 { font-family: 'Fredoka One', cursive; color: var(--primary); font-size: 1.8rem; margin: 10px 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
 
-        .screen { display: none; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .screen.active { display: block; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    /* ==========================================================================
+       HEADER & NAVEGAÇÃO
+       ========================================================================== */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
 
-        /* MEDALHAS */
-        .badge-container { display: flex; justify-content: center; gap: 10px; margin: 15px 0; }
-        .badge { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; filter: grayscale(1); opacity: 0.3; transition: 0.5s; font-size: 1.5rem; border: 2px solid #ddd; }
-        .badge.unlocked { filter: grayscale(0); opacity: 1; transform: scale(1.1); border-color: gold; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        /* BOTÕES */
-        .grid-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .btn { padding: 15px; border: none; border-radius: 18px; font-family: 'Fredoka One', cursive; cursor: pointer; transition: 0.2s; font-size: 1.1rem; box-shadow: 0 4px 0 rgba(0,0,0,0.1); }
-        .btn:active { transform: translateY(3px); box-shadow: none; }
-        .btn-op { color: white; height: 70px; }
-        .soma { background: #FF7675; } .sub { background: #74B9FF; } .mult { background: #A29BFE; } .divi { background: #FAB1A0; }
-        .btn-back { background: #636e72; color: white; width: 100%; margin-top: 15px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .question { font-size: 3.5rem; font-family: 'Fredoka One'; margin: 20px 0; color: var(--primary); }
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .btn-ans { padding: 20px; border: 3px solid #EDF2F7; border-radius: 20px; background: white; font-size: 1.8rem; font-weight: 700; cursor: pointer; }
-        
-        #timer-bar { width: 100%; height: 12px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
-        #progress { width: 100%; height: 100%; background: var(--warning); transition: width 0.1s linear; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #dc2626);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      flex-shrink: 0;
+    }
 
-        .correct { background: var(--success) !important; color: white; animation: bounce 0.5s; }
-        .wrong { background: var(--error) !important; color: white; animation: shake 0.4s; }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-    </style>
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-save {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--success-soft);
+      color: var(--success);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .badge-save.visible {
+      opacity: 1;
+    }
+
+    .btn-icon {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-install {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-install:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Banner de Instalação Mobile */
+    .install-banner {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: none;
+    }
+
+    .install-banner.show {
+      display: block;
+    }
+
+    .install-banner-box {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+    }
+
+    .install-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Abas Mobile / Navegação Rápida */
+    .tabs-bar {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (GRID RESPONSIVO)
+       ========================================================================== */
+    main {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @media (min-width: 961px) {
+      .desktop-split #panel-calculadora {
+        display: block;
+      }
+      .desktop-split #panel-resultado {
+        display: block;
+        position: sticky;
+        top: 82px;
+      }
+      .desktop-split #panel-config.active {
+        grid-column: 1 / -1;
+      }
+      .desktop-split #panel-historico.active {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* ==========================================================================
+       CARDS E FORMULÁRIOS
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label small {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .time-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input-unit-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit-wrap input {
+      padding-right: 42px;
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row span {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .info-pill {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .info-pill strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       PAINEL DE RESULTADOS & GRÁFICO
+       ========================================================================== */
+    .kpi-hero {
+      background: linear-gradient(135deg, var(--primary), #c2410c);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+    }
+
+    .kpi-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .kpi-value-big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .kpi-value-sub {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-box .label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-box .val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .stat-box .val.profit {
+      color: var(--success);
+    }
+
+    .chart-section {
+      margin: 18px 0;
+    }
+
+    .chart-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .seg-mat { background-color: #3b82f6; }
+    .seg-time { background-color: #f59e0b; }
+    .seg-art { background-color: #8b5cf6; }
+    .seg-fee { background-color: #64748b; }
+    .seg-profit { background-color: #10b981; }
+
+    .chart-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .breakdown-list {
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .breakdown-row strong {
+      color: var(--text-main);
+    }
+
+    .breakdown-row.total {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 8px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, opacity 0.2s, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803d;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-danger-outline {
+      background-color: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: rgba(220, 38, 38, 0.08);
+    }
+
+    /* ==========================================================================
+       HISTÓRICO E MODAL DE INSTALAÇÃO
+       ========================================================================== */
+    .history-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p, .modal-card li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .modal-card ol {
+      margin: 12px 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 140;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
+<body class="desktop-split">
 
-<div class="bg-elements" id="bg-dots"></div>
-
-<div id="game-container">
-    <div id="screen-menu" class="screen active">
-        <h1>MATEMÁTICA DA MANU SENA 🤖</h1>
-        <div class="badge-container">
-            <div id="b-100" class="badge" title="Bronze (100 pts)">🥉</div>
-            <div id="b-300" class="badge" title="Prata (300 pts)">🥈</div>
-            <div id="b-600" class="badge" title="Ouro (600 pts)">🥇</div>
-            <div id="b-1000" class="badge" title="Diamante (1000 pts)">💎</div>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">TTS</div>
+        <div>
+          <h1>LaserPrice Pro</h1>
+          <span>App PWA • Two Trees TTS-55 Pro (5.5W)</span>
         </div>
-        <div class="grid-menu">
-            <button class="btn btn-op soma" onclick="startGame('+')">➕ Soma</button>
-            <button class="btn btn-op sub" onclick="startGame('-')">➖ Sub</button>
-            <button class="btn btn-op mult" onclick="startGame('*')">✖️ Multi</button>
-            <button class="btn btn-op divi" onclick="startGame('/')">➗ Divi</button>
+      </div>
+
+      <div class="header-actions">
+        <span id="save-indicator" class="badge-save">✓ Salvo</span>
+        <button type="button" class="btn-icon btn-install" id="btn-install-app" title="Instalar no dispositivo">
+          📲 Instalar App
+        </button>
+        <button type="button" class="btn-icon" id="btn-theme" title="Alternar Tema">
+          <span id="theme-icon">🌙</span> <span id="theme-text">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER CONTEXTUAL DE INSTALAÇÃO -->
+  <div id="install-banner" class="install-banner">
+    <div class="install-banner-box">
+      <div id="install-banner-text">
+        Instale o <strong>LaserPrice Pro</strong> na tela inicial para acesso rápido e uso offline.
+      </div>
+      <div class="install-banner-actions">
+        <button type="button" class="btn-icon btn-install" id="btn-banner-install">Instalar</button>
+        <button type="button" class="btn-icon" id="btn-banner-close" title="Fechar">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABAS DE NAVEGAÇÃO -->
+  <nav class="tabs-bar" aria-label="Navegação Principal">
+    <button type="button" class="tab-btn active" data-tab="calculadora">
+      🧮 Orçamento & Resultado
+    </button>
+    <button type="button" class="tab-btn" data-tab="config">
+      ⚙️ Máquina & Custos Fixos
+    </button>
+    <button type="button" class="tab-btn" data-tab="historico">
+      📋 Histórico (<span id="history-count">0</span>)
+    </button>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+
+    <!-- ======================================================================
+         SEÇÃO 1: CONFIGURAÇÕES DA MÁQUINA E CUSTOS FIXOS
+         ====================================================================== -->
+    <section id="panel-config" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">⚙️ Configurações da Two Trees TTS-55 Pro & Custos Fixos</h2>
+            <p class="card-subtitle">Estes valores são salvos automaticamente no seu dispositivo.</p>
+          </div>
+          <button type="button" class="btn-icon" id="btn-reset-config">Restaurar Padrão</button>
         </div>
-    </div>
 
-    <div id="screen-game" class="screen">
-        <div style="display: flex; justify-content: space-between; font-weight: bold;">
-            <span>⭐ <span id="score">0</span></span>
-            <span>Nível <span id="level">1</span></span>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfg-watts">
+              Consumo Total da Máquina (Watts)
+              <small>TTS-55 Pro: ~45W a 60W</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-watts" min="1" step="1" value="50" />
+              <span class="input-unit">W</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-kwh">
+              Tarifa de Energia Elétrica (kWh)
+              <small>Veja na conta de luz</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-kwh" min="0" step="0.01" value="0.95" />
+              <span class="input-unit">R$</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-depreciation">
+              Depreciação / Vida Útil Módulo Laser
+              <small>Desgaste do diodo 5.5W</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-depreciation" min="0" step="0.10" value="2.00" />
+              <span class="input-unit">R$/h</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-labor-rate">
+              Valor da Minha Hora de Trabalho
+              <small>Mão de obra operador</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-labor-rate" min="0" step="1" value="25.00" />
+              <span class="input-unit">R$/h</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-margin">
+              Margem de Lucro Padrão
+              <small>Lucro líquido desejado</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-margin" min="0" max="500" step="1" value="50" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-fee">
+              Taxa de Marketplace / Cartão
+              <small>Shopee, Elo7, Maquininha</small>
+            </label>
+            <div class="input-unit-wrap">
+              <input type="number" id="cfg-fee" min="0" max="90" step="0.1" value="0" />
+              <span class="input-unit">%</span>
+            </div>
+          </div>
         </div>
-        <div id="timer-bar"><div id="progress"></div></div>
-        <div class="question" id="display-q">0 + 0</div>
-        <div class="options-grid" id="options-container"></div>
-        <button class="btn btn-back" onclick="quitGame()">Sair</button>
+
+        <div class="info-pill" style="margin-top: 16px;">
+          <span>Custo operacional da máquina por hora (Energia + Desgaste Laser):</span>
+          <strong id="preview-machine-hour">R$ 2,05 / hora</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 2: CALCULADORA DE ORÇAMENTO DO PROJETO
+         ====================================================================== -->
+    <section id="panel-calculadora" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📝 Dados do Projeto / Pedido</h2>
+            <p class="card-subtitle">Identifique o trabalho e a quantidade solicitada</p>
+          </div>
+          <button type="button" class="btn-icon" id="btn-clear-form">Limpar Campos</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="proj-name">Nome do Projeto / Cliente</label>
+            <input type="text" id="proj-name" placeholder="Ex: Chaveiros MDF 3mm - João" />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-qty">Quantidade de Peças</label>
+            <input type="number" id="proj-qty" min="1" step="1" value="1" />
+          </div>
+
+          <div class="form-group full">
+            <label for="proj-deadline">Prazo Estimado de Entrega (para WhatsApp)</label>
+            <input type="text" id="proj-deadline" value="2 a 3 dias úteis" placeholder="Ex: 3 dias úteis" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🪵 Cálculo de Material (Chapa & Insumos)</h2>
+            <p class="card-subtitle">Área útil da TTS-55 Pro: 30 x 30 cm — Calcule proporcionalmente à chapa</p>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="mat-sheet-w">Largura Chapa (cm)</label>
+            <input type="number" id="mat-sheet-w" min="1" step="0.1" value="60" />
+          </div>
+          <div class="form-group">
+            <label for="mat-sheet-h">Altura Chapa (cm)</label>
+            <input type="number" id="mat-sheet-h" min="1" step="0.1" value="40" />
+          </div>
+          <div class="form-group">
+            <label for="mat-sheet-price">Preço da Chapa (R$)</label>
+            <input type="number" id="mat-sheet-price" min="0" step="0.10" value="18.00" />
+          </div>
+        </div>
+
+        <div class="form-grid-3" style="margin-top: 12px;">
+          <div class="form-group">
+            <label for="mat-part-w">Largura Peça (cm)</label>
+            <input type="number" id="mat-part-w" min="0.1" step="0.1" value="10" />
+          </div>
+          <div class="form-group">
+            <label for="mat-part-h">Altura Peça (cm)</label>
+            <input type="number" id="mat-part-h" min="0.1" step="0.1" value="10" />
+          </div>
+          <div class="form-group">
+            <label for="mat-waste">Perda / Sobra (%)</label>
+            <input type="number" id="mat-waste" min="0" max="200" step="1" value="15" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="mat-extras">
+            Insumos Extras por Peça (R$)
+            <small>Argola, cola, tinta, verniz, embalagem</small>
+          </label>
+          <input type="number" id="mat-extras" min="0" step="0.05" value="0.50" />
+        </div>
+
+        <div class="info-pill">
+          <span>Rendimento teórico: <strong id="info-yield">24 peças/chapa</strong></span>
+          <span>Material + Extras (un.): <strong id="info-mat-unit">R$ 1,36</strong></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">⏱️ Tempo de Laser, Mão de Obra & Arte</h2>
+            <p class="card-subtitle">Informe os tempos estimados no LightBurn/LaserGRBL e acabamento</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tempo de Máquina (Total do Lote)</label>
+            <div class="time-inputs">
+              <div class="input-unit-wrap">
+                <input type="number" id="time-laser-h" min="0" step="1" value="0" />
+                <span class="input-unit">hrs</span>
+              </div>
+              <div class="input-unit-wrap">
+                <input type="number" id="time-laser-m" min="0" max="59" step="1" value="15" />
+                <span class="input-unit">min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mão de Obra Manual (Total do Lote)</label>
+            <div class="time-inputs">
+              <div class="input-unit-wrap">
+                <input type="number" id="time-manual-h" min="0" step="1" value="0" />
+                <span class="input-unit">hrs</span>
+              </div>
+              <div class="input-unit-wrap">
+                <input type="number" id="time-manual-m" min="0" max="59" step="1" value="10" />
+                <span class="input-unit">min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="art-cost">
+              Valor da Arte / Vetorização (R$)
+              <small>Criação ou ajuste</small>
+            </label>
+            <input type="number" id="art-cost" min="0" step="1" value="15.00" />
+          </div>
+
+          <div class="form-group" style="justify-content: flex-end;">
+            <label class="checkbox-row" for="art-dilute">
+              <input type="checkbox" id="art-dilute" checked />
+              <span>Diluir valor da arte pela quantidade de peças</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3: RESULTADO DETALHADO E EXPORTAÇÃO
+         ====================================================================== -->
+    <aside id="panel-resultado" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📊 Resumo Financeiro em Tempo Real</h2>
+            <p class="card-subtitle" id="res-project-label">Orçamento atual</p>
+          </div>
+        </div>
+
+        <div class="kpi-hero">
+          <div class="kpi-hero-grid">
+            <div>
+              <div class="kpi-label">Preço Sugerido Unitário</div>
+              <div class="kpi-value-big" id="res-unit-price">R$ 0,00</div>
+            </div>
+            <div>
+              <div class="kpi-label">Total do Pedido (<span id="res-qty-badge">1</span> un.)</div>
+              <div class="kpi-value-sub" id="res-total-price">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-secondary-grid">
+          <div class="stat-box">
+            <div class="label">Custo Total de Produção</div>
+            <div class="val" id="res-total-cost">R$ 0,00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Lucro Líquido Estimado</div>
+            <div class="val profit" id="res-net-profit">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-title">
+            <span>Composição do Preço Final</span>
+            <span id="res-margin-display">Margem: 50%</span>
+          </div>
+          <div class="stacked-bar" aria-label="Gráfico de divisão de custos e lucro">
+            <div class="bar-seg seg-mat" id="bar-mat" style="width: 20%"></div>
+            <div class="bar-seg seg-time" id="bar-time" style="width: 25%"></div>
+            <div class="bar-seg seg-art" id="bar-art" style="width: 15%"></div>
+            <div class="bar-seg seg-fee" id="bar-fee" style="width: 0%"></div>
+            <div class="bar-seg seg-profit" id="bar-profit" style="width: 40%"></div>
+          </div>
+
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-left"><i class="dot seg-mat"></i> Material</span>
+              <strong id="pct-mat">0%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><i class="dot seg-time"></i> Tempo/Laser</span>
+              <strong id="pct-time">0%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><i class="dot seg-art"></i> Arte/Vetor</span>
+              <strong id="pct-art">0%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><i class="dot seg-fee"></i> Taxas</span>
+              <strong id="pct-fee">0%</strong>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><i class="dot seg-profit"></i> Lucro Líquido</span>
+              <strong id="pct-profit">0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-list">
+          <div class="breakdown-row">
+            <span>Material + Perda + Insumos (lote):</span>
+            <strong id="det-material">R$ 0,00</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Energia + Desgaste Laser TTS-55 Pro:</span>
+            <strong id="det-machine">R$ 0,00</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Mão de Obra Manual:</span>
+            <strong id="det-labor">R$ 0,00</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Arte / Vetorização (<span id="det-art-mode">diluída</span>):</span>
+            <strong id="det-art">R$ 0,00</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Taxas de Cartão / Marketplace:</span>
+            <strong id="det-fees">R$ 0,00</strong>
+          </div>
+          <div class="breakdown-row total">
+            <span>Custo Unitário de Produção:</span>
+            <strong id="det-unit-cost">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="actions-stack">
+          <button type="button" class="btn btn-whatsapp" id="btn-copy-whatsapp">
+            📲 Copiar Resumo para WhatsApp
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-save-history">
+            💾 Salvar Orçamento no Histórico
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         SEÇÃO 4: HISTÓRICO DE ORÇAMENTOS SALVOS
+         ====================================================================== -->
+    <section id="panel-historico" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 Histórico de Orçamentos Salvos</h2>
+            <p class="card-subtitle">Armazenado localmente no seu dispositivo (até 50 registros recentes)</p>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+          <button type="button" class="btn-icon" id="btn-export-csv">📥 Exportar CSV (Excel)</button>
+          <button type="button" class="btn-icon" id="btn-export-json">📦 Backup JSON</button>
+          <button type="button" class="btn-icon btn-danger-outline" id="btn-clear-history">🗑️ Limpar Histórico</button>
+        </div>
+
+        <div id="history-container" class="history-table-wrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE INSTRUÇÕES DE INSTALAÇÃO (IOS / ANDROID / OFFLINE) -->
+  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="modal-card">
+      <h3 id="modal-install-title">📲 Instalar LaserPrice Pro como App</h3>
+      <p id="modal-install-desc">Adicione o app à tela inicial para abrir em tela cheia:</p>
+      <ol id="modal-install-steps">
+        <li><strong>No iPhone / iPad (Safari):</strong> Toque no botão <em>Compartilhar</em> (quadrado com seta para cima) e depois em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li><strong>No Android (Chrome / Edge):</strong> Toque no menu <em>⋮ (três pontos)</em> no canto superior e escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        <li><strong>Atenção ao abrir localmente:</strong> Se abrir via <code>file://</code>, alguns navegadores bloqueiam Service Worker de blob; ao hospedar em HTTPS (ex.: GitHub Pages) ou servidor local, a instalação nativa fica 100% ativa.</li>
+      </ol>
+      <button type="button" class="btn btn-primary" id="btn-close-modal">Entendi</button>
     </div>
+  </div>
 
-    <div id="screen-over" class="screen">
-        <h1>Fim de Jogo!</h1>
-        <p style="font-size: 1.5rem">Score: <strong id="final-score">0</strong></p>
-        <button class="btn soma" style="width: 100%" onclick="showScreen('screen-menu')">Tentar Novamente</button>
-    </div>
-</div>
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>
-    let currentOp = '', score = 0, level = 1, correctAnswer = 0, timeLeft = 100, timerInterval;
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  <script>
+    /**
+     * LaserPrice Pro — Sistema de Precificação para Two Trees TTS-55 Pro
+     * Com suporte PWA (Manifest + Service Worker embutidos + iOS/Android install prompt).
+     */
+    (function () {
+      "use strict";
 
-    // SINTETIZADOR DE SONS
-    function playSound(freq, type, duration) {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-    }
+      const STORAGE_KEYS = {
+        CONFIG: "laserprice_tts55_config_v1",
+        HISTORY: "laserprice_tts55_history_v1",
+        THEME: "laserprice_tts55_theme_v1"
+      };
 
-    function soundCorrect() { playSound(880, 'sine', 0.2); }
-    function soundWrong() { playSound(220, 'sawtooth', 0.3); }
-    function soundLevelUp() { 
-        playSound(523, 'sine', 0.1); 
-        setTimeout(() => playSound(659, 'sine', 0.1), 100);
-        setTimeout(() => playSound(783, 'sine', 0.2), 200);
-    }
+      const DEFAULT_CONFIG = {
+        watts: 50,
+        kwh: 0.95,
+        depreciation: 2.00,
+        laborRate: 25.00,
+        margin: 50,
+        fee: 0
+      };
 
-    function startGame(op) {
-        currentOp = op; score = 0; level = 1;
-        updateUI();
-        showScreen('screen-game');
-        nextQuestion();
-    }
+      const formatBRL = (val) => {
+        const num = Number.isFinite(val) ? val : 0;
+        return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      };
 
-    function showScreen(id) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        checkBadges();
-    }
+      let toastTimer;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
 
-    function nextQuestion() {
-        clearInterval(timerInterval);
-        startTimer();
-        let n1, n2, max = 10 + (level * 2);
-        if (currentOp === '+') { n1 = r(1, max); n2 = r(1, max); correctAnswer = n1+n2; }
-        else if (currentOp === '-') { n1 = r(5, max+5); n2 = r(1, n1); correctAnswer = n1-n2; }
-        else if (currentOp === '*') { n1 = r(1, level+2); n2 = r(1, 10); correctAnswer = n1*n2; }
-        else { n2 = r(1, 10); n1 = n2 * r(1, level+2); correctAnswer = n1/n2; }
+      let saveBadgeTimer;
+      function flashSaveBadge() {
+        const badge = document.getElementById("save-indicator");
+        badge.classList.add("visible");
+        clearTimeout(saveBadgeTimer);
+        saveBadgeTimer = setTimeout(() => badge.classList.remove("visible"), 1800);
+      }
 
-        document.getElementById('display-q').innerText = `${n1} ${{'+':'+','-':'-','*':'×','/':'÷'}[currentOp]} ${n2}`;
-        genOptions(correctAnswer);
-    }
+      // ========================================================================
+      // PWA EM ARQUIVO ÚNICO (ÍCONE SVG -> PNG/DATA URI + MANIFEST + SW)
+      // ========================================================================
+      function generateAppIconDataUrl(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
 
-    const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, "#ea580c");
+        grad.addColorStop(1, "#dc2626");
 
-    function genOptions(correct) {
-        const container = document.getElementById('options-container');
-        container.innerHTML = '';
-        let opts = new Set([correct]);
-        while(opts.size < 4) {
-            let f = Math.random() > 0.5 ? correct + r(1,5) : correct - r(1,5);
-            if(f >= 0) opts.add(f);
-        }
-        [...opts].sort(() => Math.random()-0.5).forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'btn-ans'; btn.innerText = opt;
-            btn.onclick = () => {
-                if(opt === correctAnswer) {
-                    btn.classList.add('correct'); soundCorrect();
-                    score += 10; if(score % 50 === 0) { level++; soundLevelUp(); }
-                    updateUI(); setTimeout(nextQuestion, 500);
-                } else {
-                    btn.classList.add('wrong'); soundWrong();
-                    setTimeout(gameOver, 500);
-                }
-            };
-            container.appendChild(btn);
-        });
-    }
+        const r = size * 0.22;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, r);
+        ctx.fillStyle = grad;
+        ctx.fill();
 
-    function startTimer() {
-        let dur = Math.max(2000, 7000 - (level * 400));
-        let start = Date.now();
-        timerInterval = setInterval(() => {
-            timeLeft = 100 - ((Date.now() - start) / dur * 100);
-            document.getElementById('progress').style.width = timeLeft + '%';
-            if(timeLeft <= 0) gameOver();
-        }, 50);
-    }
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${Math.round(size * 0.32)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("TTS", size / 2, size * 0.52);
 
-    function gameOver() {
-        clearInterval(timerInterval);
-        document.getElementById('final-score').innerText = score;
-        let highs = JSON.parse(localStorage.getItem('math_high') || '0');
-        if(score > highs) localStorage.setItem('math_high', score);
-        showScreen('screen-over');
-    }
+        return canvas.toDataURL("image/png");
+      }
 
-    function checkBadges() {
-        let high = JSON.parse(localStorage.getItem('math_high') || '0');
-        [100, 300, 600, 1000].forEach(v => {
-            if(high >= v) document.getElementById(`b-${v}`).classList.add('unlocked');
-        });
-    }
+      function setupPWA() {
+        const icon192 = generateAppIconDataUrl(192);
+        const icon512 = generateAppIconDataUrl(512);
 
-    function updateUI() {
-        document.getElementById('score').innerText = score;
-        document.getElementById('level').innerText = level;
-    }
+        const appleIconLink = document.getElementById("apple-touch-icon");
+        if (appleIconLink) appleIconLink.href = icon192;
 
-    function quitGame() { clearInterval(timerInterval); showScreen('screen-menu'); }
+        const manifestObj = {
+          name: "LaserPrice Pro — Two Trees TTS-55 Pro",
+          short_name: "LaserPrice Pro",
+          description: "Precificador de corte e gravação a laser para Two Trees TTS-55 Pro (5.5W).",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#ea580c",
+          orientation: "portrait-primary",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
 
-    // Criar partículas de fundo
-    for(let i=0; i<10; i++) {
-        let d = document.createElement('div');
-        d.className = 'floating-shape';
-        d.style.left = Math.random()*100+'vw';
-        d.style.width = d.style.height = r(20,50)+'px';
-        d.style.animationDuration = r(10,20)+'s';
-        document.getElementById('bg-dots').appendChild(d);
-    }
-    
-    checkBadges();
-</script>
-<script>
-        // ... Todo o Script do Jogo ...
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById("dynamic-manifest");
+        if (manifestLink) manifestLink.href = manifestUrl;
 
-        // REGISTRO DO SERVICE WORKER (Para instalar como APP)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('App pronto para instalar!'))
-                    .catch(err => console.log('Erro no registro do app', err));
+        // Service Worker básico para cache offline quando servido via HTTP/HTTPS
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+          const swCode = `
+            const CACHE_NAME = 'laserprice-pro-v1';
+            self.addEventListener('install', (event) => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]))
+              );
+              self.skipWaiting();
             });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                caches.match(event.request).then((cached) => cached || fetch(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
         }
-    </script>
+      }
 
-    
+      // Controle de instalação (Android / Desktop prompt + guia iOS)
+      let deferredInstallPrompt = null;
+      const btnInstallApp = document.getElementById("btn-install-app");
+      const installBanner = document.getElementById("install-banner");
+      const installBannerText = document.getElementById("install-banner-text");
+      const btnBannerInstall = document.getElementById("btn-banner-install");
+      const btnBannerClose = document.getElementById("btn-banner-close");
+      const installModal = document.getElementById("install-modal");
+      const btnCloseModal = document.getElementById("btn-close-modal");
+
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      if (isStandalone) {
+        btnInstallApp.style.display = "none";
+      } else if (isIOS) {
+        installBannerText.innerHTML = 'No iPhone/iPad (Safari): toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.';
+        installBanner.classList.add("show");
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBannerText.innerHTML = 'Instale o <strong>LaserPrice Pro</strong> no Android para abrir como aplicativo.';
+        installBanner.classList.add("show");
+      });
+
+      async function triggerInstall() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            showToast("✅ Aplicativo instalado com sucesso!");
+            installBanner.classList.remove("show");
+          }
+          deferredInstallPrompt = null;
+        } else {
+          installModal.classList.add("open");
+        }
+      }
+
+      btnInstallApp.addEventListener("click", triggerInstall);
+      btnBannerInstall.addEventListener("click", triggerInstall);
+      btnBannerClose.addEventListener("click", () => installBanner.classList.remove("show"));
+      btnCloseModal.addEventListener("click", () => installModal.classList.remove("open"));
+      installModal.addEventListener("click", (e) => {
+        if (e.target === installModal) installModal.classList.remove("open");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        installBanner.classList.remove("show");
+        btnInstallApp.style.display = "none";
+        showToast("📲 LaserPrice Pro adicionado à tela inicial!");
+      });
+
+      // ========================================================================
+      // TEMA CLARO / ESCURO
+      // ========================================================================
+      const btnTheme = document.getElementById("btn-theme");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeText = document.getElementById("theme-text");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(STORAGE_KEYS.THEME, theme);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#0b1120" : "#ea580c");
+        }
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "Claro";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "Escuro";
+        }
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(savedTheme);
+
+      btnTheme.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // ========================================================================
+      // NAVEGAÇÃO POR ABAS
+      // ========================================================================
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabPanels.forEach((panel) => panel.classList.remove("active"));
+
+          if (target === "calculadora") {
+            document.getElementById("panel-calculadora").classList.add("active");
+            document.getElementById("panel-resultado").classList.add("active");
+            document.body.classList.add("desktop-split");
+          } else {
+            document.body.classList.remove("desktop-split");
+            document.getElementById(`panel-${target}`).classList.add("active");
+          }
+        });
+      });
+
+      // ========================================================================
+      // CONFIGURAÇÕES FIXAS
+      // ========================================================================
+      const cfgInputs = {
+        watts: document.getElementById("cfg-watts"),
+        kwh: document.getElementById("cfg-kwh"),
+        depreciation: document.getElementById("cfg-depreciation"),
+        laborRate: document.getElementById("cfg-labor-rate"),
+        margin: document.getElementById("cfg-margin"),
+        fee: document.getElementById("cfg-fee")
+      };
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+          const data = raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+          cfgInputs.watts.value = data.watts;
+          cfgInputs.kwh.value = data.kwh;
+          cfgInputs.depreciation.value = data.depreciation;
+          cfgInputs.laborRate.value = data.laborRate;
+          cfgInputs.margin.value = data.margin;
+          cfgInputs.fee.value = data.fee;
+        } catch (e) {
+          console.error("Erro ao carregar configurações:", e);
+        }
+      }
+
+      function saveConfig() {
+        const data = {
+          watts: Math.max(0, parseFloat(cfgInputs.watts.value) || 0),
+          kwh: Math.max(0, parseFloat(cfgInputs.kwh.value) || 0),
+          depreciation: Math.max(0, parseFloat(cfgInputs.depreciation.value) || 0),
+          laborRate: Math.max(0, parseFloat(cfgInputs.laborRate.value) || 0),
+          margin: Math.max(0, parseFloat(cfgInputs.margin.value) || 0),
+          fee: Math.min(95, Math.max(0, parseFloat(cfgInputs.fee.value) || 0))
+        };
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(data));
+        flashSaveBadge();
+        calculateAll();
+      }
+
+      Object.values(cfgInputs).forEach((input) => {
+        input.addEventListener("input", saveConfig);
+      });
+
+      document.getElementById("btn-reset-config").addEventListener("click", () => {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(DEFAULT_CONFIG));
+        loadConfig();
+        calculateAll();
+        showToast("Configurações restauradas para o padrão TTS-55 Pro.");
+      });
+
+      // ========================================================================
+      // MOTOR DE CÁLCULO
+      // ========================================================================
+      const projInputs = {
+        name: document.getElementById("proj-name"),
+        qty: document.getElementById("proj-qty"),
+        deadline: document.getElementById("proj-deadline"),
+        sheetW: document.getElementById("mat-sheet-w"),
+        sheetH: document.getElementById("mat-sheet-h"),
+        sheetPrice: document.getElementById("mat-sheet-price"),
+        partW: document.getElementById("mat-part-w"),
+        partH: document.getElementById("mat-part-h"),
+        waste: document.getElementById("mat-waste"),
+        extras: document.getElementById("mat-extras"),
+        laserH: document.getElementById("time-laser-h"),
+        laserM: document.getElementById("time-laser-m"),
+        manualH: document.getElementById("time-manual-h"),
+        manualM: document.getElementById("time-manual-m"),
+        artCost: document.getElementById("art-cost"),
+        artDilute: document.getElementById("art-dilute")
+      };
+
+      let lastCalculation = null;
+
+      function calculateAll() {
+        const watts = Math.max(0, parseFloat(cfgInputs.watts.value) || 0);
+        const kwh = Math.max(0, parseFloat(cfgInputs.kwh.value) || 0);
+        const depreciation = Math.max(0, parseFloat(cfgInputs.depreciation.value) || 0);
+        const laborRate = Math.max(0, parseFloat(cfgInputs.laborRate.value) || 0);
+        const marginPct = Math.max(0, parseFloat(cfgInputs.margin.value) || 0);
+        const feePct = Math.min(95, Math.max(0, parseFloat(cfgInputs.fee.value) || 0));
+
+        const energyPerHour = (watts / 1000) * kwh;
+        const machineHourCost = energyPerHour + depreciation;
+        document.getElementById("preview-machine-hour").textContent = `${formatBRL(machineHourCost)} / hora`;
+
+        const projectName = projInputs.name.value.trim() || "Serviço Personalizado a Laser";
+        const qty = Math.max(1, parseInt(projInputs.qty.value, 10) || 1);
+        const deadline = projInputs.deadline.value.trim() || "A combinar";
+
+        const sheetW = Math.max(0.1, parseFloat(projInputs.sheetW.value) || 0.1);
+        const sheetH = Math.max(0.1, parseFloat(projInputs.sheetH.value) || 0.1);
+        const sheetPrice = Math.max(0, parseFloat(projInputs.sheetPrice.value) || 0);
+        const partW = Math.max(0.1, parseFloat(projInputs.partW.value) || 0.1);
+        const partH = Math.max(0.1, parseFloat(projInputs.partH.value) || 0.1);
+        const wastePct = Math.max(0, parseFloat(projInputs.waste.value) || 0);
+        const extrasUnit = Math.max(0, parseFloat(projInputs.extras.value) || 0);
+
+        const sheetArea = sheetW * sheetH;
+        const partArea = partW * partH;
+        const yieldPerSheet = Math.max(1, Math.floor(sheetArea / partArea));
+
+        const rawPartMatCost = (partArea / sheetArea) * sheetPrice;
+        const partMatWithWaste = rawPartMatCost * (1 + wastePct / 100);
+        const totalMatUnit = partMatWithWaste + extrasUnit;
+        const totalMatBatch = totalMatUnit * qty;
+
+        document.getElementById("info-yield").textContent = `${yieldPerSheet} peças/chapa`;
+        document.getElementById("info-mat-unit").textContent = formatBRL(totalMatUnit);
+
+        const laserHours = (Math.max(0, parseFloat(projInputs.laserH.value) || 0)) +
+                           ((Math.max(0, parseFloat(projInputs.laserM.value) || 0)) / 60);
+        const manualHours = (Math.max(0, parseFloat(projInputs.manualH.value) || 0)) +
+                            ((Math.max(0, parseFloat(projInputs.manualM.value) || 0)) / 60);
+
+        const totalMachineCost = laserHours * machineHourCost;
+        const totalLaborCost = manualHours * laborRate;
+
+        const artInput = Math.max(0, parseFloat(projInputs.artCost.value) || 0);
+        const isArtDiluted = projInputs.artDilute.checked;
+        const totalArtCost = isArtDiluted ? artInput : artInput * qty;
+
+        const productionCostBatch = totalMatBatch + totalMachineCost + totalLaborCost + totalArtCost;
+        const netProfitBatch = productionCostBatch * (marginPct / 100);
+        const basePriceBeforeFee = productionCostBatch + netProfitBatch;
+
+        const feeMultiplier = 1 - (feePct / 100);
+        const finalTotalPrice = feeMultiplier > 0 ? (basePriceBeforeFee / feeMultiplier) : basePriceBeforeFee;
+        const feeAmountBatch = finalTotalPrice - basePriceBeforeFee;
+        const finalUnitPrice = finalTotalPrice / qty;
+        const unitProductionCost = productionCostBatch / qty;
+
+        document.getElementById("res-project-label").textContent = projectName;
+        document.getElementById("res-qty-badge").textContent = qty;
+        document.getElementById("res-unit-price").textContent = formatBRL(finalUnitPrice);
+        document.getElementById("res-total-price").textContent = formatBRL(finalTotalPrice);
+        document.getElementById("res-total-cost").textContent = formatBRL(productionCostBatch);
+        document.getElementById("res-net-profit").textContent = formatBRL(netProfitBatch);
+        document.getElementById("res-margin-display").textContent = `Margem: ${marginPct}%`;
+
+        document.getElementById("det-material").textContent = formatBRL(totalMatBatch);
+        document.getElementById("det-machine").textContent = formatBRL(totalMachineCost);
+        document.getElementById("det-labor").textContent = formatBRL(totalLaborCost);
+        document.getElementById("det-art-mode").textContent = isArtDiluted ? "diluída no lote" : "por peça";
+        document.getElementById("det-art").textContent = formatBRL(totalArtCost);
+        document.getElementById("det-fees").textContent = formatBRL(feeAmountBatch);
+        document.getElementById("det-unit-cost").textContent = formatBRL(unitProductionCost);
+
+        const safeTotal = finalTotalPrice > 0 ? finalTotalPrice : 1;
+        const pctMat = (totalMatBatch / safeTotal) * 100;
+        const pctTime = ((totalMachineCost + totalLaborCost) / safeTotal) * 100;
+        const pctArt = (totalArtCost / safeTotal) * 100;
+        const pctFee = (feeAmountBatch / safeTotal) * 100;
+        const pctProfit = (netProfitBatch / safeTotal) * 100;
+
+        document.getElementById("bar-mat").style.width = `${pctMat.toFixed(1)}%`;
+        document.getElementById("bar-time").style.width = `${pctTime.toFixed(1)}%`;
+        document.getElementById("bar-art").style.width = `${pctArt.toFixed(1)}%`;
+        document.getElementById("bar-fee").style.width = `${pctFee.toFixed(1)}%`;
+        document.getElementById("bar-profit").style.width = `${pctProfit.toFixed(1)}%`;
+
+        document.getElementById("pct-mat").textContent = `${pctMat.toFixed(0)}%`;
+        document.getElementById("pct-time").textContent = `${pctTime.toFixed(0)}%`;
+        document.getElementById("pct-art").textContent = `${pctArt.toFixed(0)}%`;
+        document.getElementById("pct-fee").textContent = `${pctFee.toFixed(0)}%`;
+        document.getElementById("pct-profit").textContent = `${pctProfit.toFixed(0)}%`;
+
+        lastCalculation = {
+          id: Date.now(),
+          date: new Date().toLocaleDateString("pt-BR"),
+          projectName,
+          qty,
+          deadline,
+          unitPrice: finalUnitPrice,
+          totalPrice: finalTotalPrice,
+          totalCost: productionCostBatch,
+          netProfit: netProfitBatch
+        };
+      }
+
+      Object.values(projInputs).forEach((el) => {
+        el.addEventListener("input", calculateAll);
+        el.addEventListener("change", calculateAll);
+      });
+
+      document.getElementById("btn-clear-form").addEventListener("click", () => {
+        projInputs.name.value = "";
+        projInputs.qty.value = 1;
+        projInputs.partW.value = 10;
+        projInputs.partH.value = 10;
+        projInputs.extras.value = 0;
+        projInputs.laserH.value = 0;
+        projInputs.laserM.value = 10;
+        projInputs.manualH.value = 0;
+        projInputs.manualM.value = 5;
+        projInputs.artCost.value = 0;
+        calculateAll();
+        showToast("Campos do projeto limpos.");
+      });
+
+      // ========================================================================
+      // WHATSAPP & HISTÓRICO
+      // ========================================================================
+      document.getElementById("btn-copy-whatsapp").addEventListener("click", async () => {
+        if (!lastCalculation) return;
+        const { projectName, qty, unitPrice, totalPrice, deadline } = lastCalculation;
+
+        const text = [
+          `✨ *ORÇAMENTO — CORTE E GRAVAÇÃO A LASER*`,
+          ``,
+          `📌 *Produto:* ${projectName}`,
+          `🔢 *Quantidade:* ${qty} ${qty === 1 ? "unidade" : "unidades"}`,
+          `💲 *Valor Unitário:* ${formatBRL(unitPrice)}`,
+          `💰 *Valor Total:* ${formatBRL(totalPrice)}`,
+          `⏳ *Prazo de Produção:* ${deadline}`,
+          ``,
+          `_Orçamento válido por 7 dias. Qualquer dúvida, estou à disposição!_`
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("✅ Resumo copiado! Cole direto no WhatsApp do cliente.");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("✅ Resumo copiado para a área de transferência!");
+        }
+      });
+
+      function getHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function setHistory(list) {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list.slice(0, 50)));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const list = getHistory();
+        document.getElementById("history-count").textContent = list.length;
+        const container = document.getElementById("history-container");
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="empty-state">Nenhum orçamento salvo ainda.<br>Calcule um projeto e clique em <strong>"Salvar Orçamento no Histórico"</strong>.</div>`;
+          return;
+        }
+
+        const rows = list.map((item) => `
+          <tr>
+            <td>${item.date}</td>
+            <td><strong>${escapeHTML(item.projectName)}</strong></td>
+            <td>${item.qty} un.</td>
+            <td>${formatBRL(item.unitPrice)}</td>
+            <td><strong>${formatBRL(item.totalPrice)}</strong></td>
+            <td style="color: var(--success); font-weight: 600;">${formatBRL(item.netProfit)}</td>
+            <td>
+              <button type="button" class="btn-icon" onclick="deleteHistoryItem(${item.id})" title="Excluir">🗑️</button>
+            </td>
+          </tr>
+        `).join("");
+
+        container.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Projeto / Cliente</th>
+                <th>Qtd</th>
+                <th>Unitário</th>
+                <th>Total</th>
+                <th>Lucro Est.</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      window.deleteHistoryItem = function (id) {
+        const updated = getHistory().filter((item) => item.id !== id);
+        setHistory(updated);
+        showToast("Registro removido do histórico.");
+      };
+
+      document.getElementById("btn-save-history").addEventListener("click", () => {
+        if (!lastCalculation) return;
+        const list = getHistory();
+        list.unshift({ ...lastCalculation, id: Date.now() });
+        setHistory(list);
+        showToast("💾 Orçamento salvo no histórico!");
+      });
+
+      document.getElementById("btn-clear-history").addEventListener("click", () => {
+        if (getHistory().length === 0) return;
+        if (confirm("Deseja realmente apagar todos os orçamentos salvos no histórico?")) {
+          setHistory([]);
+          showToast("Histórico limpo.");
+        }
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        const list = getHistory();
+        if (list.length === 0) {
+          showToast("Não há dados no histórico para exportar.");
+          return;
+        }
+        const header = "Data;Projeto;Quantidade;Preco_Unitario;Preco_Total;Custo_Producao;Lucro_Liquido\n";
+        const csvRows = list.map((i) =>
+          [
+            i.date,
+            `"${i.projectName.replace(/"/g, '""')}"`,
+            i.qty,
+            i.unitPrice.toFixed(2).replace(".", ","),
+            i.totalPrice.toFixed(2).replace(".", ","),
+            i.totalCost.toFixed(2).replace(".", ","),
+            i.netProfit.toFixed(2).replace(".", ",")
+          ].join(";")
+        ).join("\n");
+
+        downloadFile("\uFEFF" + header + csvRows, "orcamentos_tts55_pro.csv", "text/csv;charset=utf-8;");
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const list = getHistory();
+        if (list.length === 0) {
+          showToast("Não há dados no histórico para exportar.");
+          return;
+        }
+        downloadFile(JSON.stringify(list, null, 2), "backup_orcamentos_laser.json", "application/json");
+      });
+
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Inicialização
+      setupPWA();
+      loadConfig();
+      calculateAll();
+      renderHistory();
+    })();
+  </script>
 </body>
 </html>
